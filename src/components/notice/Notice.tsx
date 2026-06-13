@@ -56,7 +56,7 @@ const iconMap = {
 
 export default function Notice() {
     return (
-        <section id="notice" className="py-16 md:py-24 px-4 sm:px-6 md:px-12 bg-gray-50 overflow-hidden">
+        <section id="notice" className="py-16 md:py-6 px-4 sm:px-6 md:px-12 bg-gray-50 overflow-hidden">
             <div className="max-w-7xl mx-auto">
 
                 {/* HEADER */}
@@ -94,7 +94,7 @@ export default function Notice() {
                 <div className="w-full">
                     {/* SCROLL AREA */}
                     <div className="max-h-[520px] overflow-y-auto pr-2 sm:pr-4 space-y-4 scrollbar-thin scrollbar-thumb-brand/30 scrollbar-track-transparent">
-                        
+
                         {notices.map((item, i) => {
                             const Icon = iconMap[item.type as keyof typeof iconMap] || FiInfo;
                             const isPinned = item.pinned;
@@ -106,19 +106,17 @@ export default function Notice() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: i * 0.05, duration: 0.4 }}
-                                    className={`group relative p-5 sm:p-6 rounded-2xl border border-gray-200/60 bg-white flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center hover:shadow-xl hover:shadow-brand/5 transition-all duration-300 ${
-                                        isPinned ? "border-l-[6px] border-l-brand bg-gradient-to-r from-brand/[0.02] to-transparent" : "border-l-[6px] border-l-transparent hover:border-l-brand/30"
-                                    }`}
+                                    className={`group relative p-5 sm:p-6 rounded-2xl border border-gray-200/60 bg-white flex flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center hover:shadow-xl hover:shadow-brand/5 transition-all duration-300 ${isPinned ? "border-l-[6px] border-l-brand bg-gradient-to-r from-brand/[0.02] to-transparent" : "border-l-[6px] border-l-transparent hover:border-l-brand/30"
+                                        }`}
                                 >
-                                    
+
                                     {/* INFO BLOCK */}
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-3 mb-2.5">
-                                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-bold uppercase tracking-wider ${
-                                                item.type === 'Important' ? 'bg-red-50 text-red-600' : 
-                                                item.type === 'Update' ? 'bg-blue-50 text-blue-600' : 
-                                                'bg-brand/10 text-brand'
-                                            }`}>
+                                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[10px] sm:text-xs font-bold uppercase tracking-wider ${item.type === 'Important' ? 'bg-red-50 text-red-600' :
+                                                item.type === 'Update' ? 'bg-blue-50 text-blue-600' :
+                                                    'bg-brand/10 text-brand'
+                                                }`}>
                                                 <Icon size={12} className={item.type === 'Important' ? "animate-pulse" : ""} />
                                                 {item.type}
                                             </span>
@@ -130,22 +128,22 @@ export default function Notice() {
                                         <h3 className="text-lg sm:text-xl font-bold text-main truncate group-hover:text-brand transition-colors duration-300">
                                             {item.title}
                                         </h3>
-                                        
+
                                         <p className="text-sm text-main/60 mt-1.5 line-clamp-2">
                                             {item.desc}
                                         </p>
                                     </div>
 
                                     {/* ARROW ICON */}
-                                    <div className="hidden sm:flex w-12 h-12 rounded-full bg-gray-50 flex-shrink-0 items-center justify-center text-main/30 group-hover:bg-brand group-hover:text-white transition-all duration-300 transform -translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-hover:rotate-[-45deg] shadow-sm">
+                                    <div className="hidden sm:flex w-12 h-12 rounded-full bg-gray-50 flex-shrink-0 items-center justify-center text-brand transition-all duration-300 transform -translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 group-hover:rotate-[-45deg] group-hover:bg-brand/10 group-hover:text-brand shadow-sm border border-transparent group-hover:border-brand/20">
                                         <FiArrowRight size={20} />
                                     </div>
-                                    
+
                                 </motion.div>
                             );
                         })}
                     </div>
-                    
+
                     {/* BOTTOM GRADIENT FOR SCROLL HINT */}
                     <div className="h-12 bg-gradient-to-t from-gray-50 to-transparent w-full -mt-12 relative z-10 pointer-events-none rounded-b-xl" />
                 </div>

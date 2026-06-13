@@ -72,22 +72,22 @@ function AboutIllustration() {
 import type { Variants } from "framer-motion";
 
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 32 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.1,
-      duration: 0.5,
-      ease: [0.25, 0.1, 0.25, 1], // valid easing
-    },
-  }),
+    hidden: { opacity: 0, y: 32 },
+    visible: (i: number) => ({
+        opacity: 1,
+        y: 0,
+        transition: {
+            delay: i * 0.1,
+            duration: 0.5,
+            ease: [0.25, 0.1, 0.25, 1], // valid easing
+        },
+    }),
 };
 
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function About() {
     return (
-        <section id="about" className="py-16 md:py-24 px-4 sm:px-6 md:px-12 overflow-hidden bg-white">
+        <section id="about" className="py-16 md:py-6 px-4 sm:px-6 md:px-12 overflow-hidden bg-white">
             <div className="max-w-7xl mx-auto">
 
                 {/* HEADER */}

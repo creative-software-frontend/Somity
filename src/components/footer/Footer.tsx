@@ -1,4 +1,5 @@
 import { FiFacebook, FiYoutube, FiMail, FiPhone } from "react-icons/fi";
+import logo from "../../assets/logo.png";
 
 export default function Footer() {
     return (
@@ -8,9 +9,7 @@ export default function Footer() {
 
                 {/* LEFT BRAND */}
                 <div>
-                    <h2 className="text-2xl font-bold text-brand">
-                        Shomobai
-                    </h2>
+                    <img src={logo} alt="Shomobai Logo" className="h-12 w-auto object-contain" />
 
                     <p className="mt-4 text-main/70 text-sm leading-relaxed">
                         A trusted cooperative society empowering members through

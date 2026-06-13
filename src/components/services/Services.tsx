@@ -168,7 +168,7 @@ function ServiceCard({
 // ── Section ───────────────────────────────────────────────────────────────────
 export default function Services() {
     return (
-        <section id="services" className="py-12 md:py-20 px-4 sm:px-6 md:px-12">
+        <section id="services" className="py-12 md:py-4 px-4 sm:px-6 md:px-12">
 
             {/* HEADER */}
             <div className="max-w-7xl mx-auto text-center mb-14">
