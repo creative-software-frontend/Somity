@@ -1,24 +1,18 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import './App.css'
-import Navbar from './components/navbar/Navbar'
-import Hero from './components/hero/Hero'
-import Services from './components/services/Services'
-import About from './components/about/About'
-import Notice from './components/notice/Notice'
-import Contact from './components/contact/Contact'
-import Footer from './components/footer/Footer'
+import Home from './pages/Home'
+import Login from './components/auth/login'
+import Register from './components/auth/register'
+
 function App() {
   return (
-    <>
-      <Navbar />
-      <Hero />
-      <Services />
-      <About />
-      <Notice />
-      <Contact />
-      <Footer />  
-    
-
-    </>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+      </Routes>
+    </Router>
   )
 }
 export default App

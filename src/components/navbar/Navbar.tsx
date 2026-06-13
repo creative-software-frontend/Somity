@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiMenu, FiX } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import logo from "../../assets/logo.png";
 
 const navLinks = [
@@ -67,13 +68,13 @@ export default function Navbar() {
 
           {/* RIGHT BUTTONS */}
           <div className="hidden lg:flex items-center gap-3">
-            <button className="btn-outline">
+            <Link to="/login" target="_blank" rel="noopener noreferrer" className="btn-outline">
               Login
-            </button>
+            </Link>
 
-            <button className="btn-primary">
+            <Link to="/register" target="_blank" rel="noopener noreferrer" className="btn-primary">
               Register
-            </button>
+            </Link>
           </div>
 
         </div>
@@ -128,13 +129,13 @@ export default function Navbar() {
 
                 {/* MOBILE BUTTONS */}
                 <div className="mt-6 flex flex-col gap-3">
-                  <button className="btn-outline w-full">
+                  <Link to="/login" target="_blank" rel="noopener noreferrer" className="btn-outline w-full text-center">
                     Login
-                  </button>
+                  </Link>
 
-                  <button className="btn-primary w-full">
+                  <Link to="/register" target="_blank" rel="noopener noreferrer" className="btn-primary w-full text-center">
                     Register
-                  </button>
+                  </Link>
                 </div>
               </div>
             </motion.div>
