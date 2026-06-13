@@ -1,14 +1,61 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useLottie } from "lottie-react";
+import { useEffect, useState, useRef } from "react";
 import socialAnim from "../../lottie/socialdevelopment.json";
 
 // ── Stats ─────────────────────────────────────────────────────────────────────
 const stats = [
-    { value: "1979", label: "Founded" },
-    { value: "3,000+", label: "Active Members" },
-    { value: "৳27Cr+", label: "Yearly Turnover" },
-    { value: "45+", label: "Years of Service" },
+    { end: 1979, label: "Founded", prefix: "", suffix: "" },
+    { end: 3000, label: "Active Members", prefix: "", suffix: "+" },
+    { end: 27, label: "Yearly Turnover", prefix: "৳", suffix: "Cr+" },
+    { end: 45, label: "Years of Service", prefix: "", suffix: "+" },
 ];
+
+// ── Animated Counter ──────────────────────────────────────────────────────────
+function Counter({
+    end,
+    duration = 2000,
+    prefix = "",
+    suffix = ""
+}: {
+    end: number;
+    duration?: number;
+    prefix?: string;
+    suffix?: string;
+}) {
+    const [value, setValue] = useState(0);
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, amount: 0.5 });
+
+    useEffect(() => {
+        if (!isInView) {
+            setValue(0);
+            return;
+        }
+
+        let start = 0;
+        const step = end / (duration / 16);
+
+        const interval = setInterval(() => {
+            start += step;
+
+            if (start >= end) {
+                start = end;
+                clearInterval(interval);
+            }
+
+            setValue(Math.floor(start));
+        }, 16);
+
+        return () => clearInterval(interval);
+    }, [end, duration, isInView]);
+
+    return (
+        <span ref={ref}>
+            {prefix}{value.toLocaleString()}{suffix}
+        </span>
+    );
+}
 
 // ── Lottie illustration ───────────────────────────────────────────────────────
 function AboutIllustration() {
@@ -173,7 +220,7 @@ export default function About() {
                             className="rounded-2xl bg-white border border-gray-100 shadow-sm p-5 text-center"
                         >
                             <div className="text-2xl sm:text-3xl font-black text-brand">
-                                {stat.value}
+                                <Counter end={stat.end} prefix={stat.prefix} suffix={stat.suffix} />
                             </div>
                             <div className="mt-1 text-xs sm:text-sm text-main/70 font-medium">
                                 {stat.label}
