@@ -5,11 +5,11 @@ import { Link } from "react-router-dom";
 import logo from "../../assets/logo.png";
 
 const navLinks = [
-  { name: "Home", href: "#" },
-  { name: "Services", href: "#services" },
-  { name: "About Us", href: "#about" },
-  { name: "Notice", href: "#notice" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/#" },
+  { name: "Services", href: "/#services" },
+  { name: "About Us", href: "/#about" },
+  { name: "Notice", href: "/#notice" },
+  { name: "Contact", href: "/#contact" },
 ];
 
 export default function Navbar() {
@@ -68,11 +68,11 @@ export default function Navbar() {
 
           {/* RIGHT BUTTONS */}
           <div className="hidden lg:flex items-center gap-3">
-            <Link to="/login" target="_blank" rel="noopener noreferrer" className="btn-outline">
+            <Link to="/login" className="btn-outline">
               Login
             </Link>
 
-            <Link to="/register" target="_blank" rel="noopener noreferrer" className="btn-primary">
+            <Link to="/register" className="btn-primary">
               Register
             </Link>
           </div>
@@ -129,11 +129,11 @@ export default function Navbar() {
 
                 {/* MOBILE BUTTONS */}
                 <div className="mt-6 flex flex-col gap-3">
-                  <Link to="/login" target="_blank" rel="noopener noreferrer" className="btn-outline w-full text-center">
+                  <Link to="/login" className="btn-outline w-full text-center">
                     Login
                   </Link>
 
-                  <Link to="/register" target="_blank" rel="noopener noreferrer" className="btn-primary w-full text-center">
+                  <Link to="/register" className="btn-primary w-full text-center">
                     Register
                   </Link>
                 </div>
