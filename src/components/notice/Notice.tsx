@@ -56,7 +56,7 @@ const iconMap = {
 
 export default function Notice() {
     return (
-        <section id="notice" className="py-16 md:py-6 px-4 sm:px-6 md:px-12 bg-gray-50 overflow-hidden">
+        <section id="notice" className="md:py-6 px-4 sm:px-6 md:px-12 bg-gray-50 overflow-hidden">
             <div className="max-w-7xl mx-auto">
 
                 {/* HEADER */}

@@ -3,7 +3,7 @@ import { FiPhone, FiMail, FiMapPin } from "react-icons/fi";
 
 export default function Contact() {
     return (
-        <section id="contact" className="py-24 px-6 md:px-12 bg-white relative overflow-hidden">
+        <section id="contact" className="py-6 px-6 md:px-12 bg-white relative overflow-hidden">
 
             {/* BACKGROUND */}
             <div className="absolute inset-0 pointer-events-none">

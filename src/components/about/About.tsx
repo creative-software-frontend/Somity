@@ -87,7 +87,7 @@ const fadeUp: Variants = {
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function About() {
     return (
-        <section id="about" className="py-16 md:py-6 px-4 sm:px-6 md:px-12 overflow-hidden bg-white">
+        <section id="about" className=" md:py-6 px-4 sm:px-6 md:px-12 overflow-hidden bg-white">
             <div className="max-w-7xl mx-auto">
 
                 {/* HEADER */}
